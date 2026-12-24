@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StudyAI · 期末复习</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo">📚</span>
+      <span class="brand-name">StudyAI</span>
+      <span class="brand-sub">期末复习</span>
+    </div>
+    <div class="topbar-right">
+      <button id="llm-status" class="pill" type="button" title="点击测试 API 连通性"></button>
+      <select id="course-select" class="select" aria-label="选择课程"></select>
+      <button id="btn-new-course" class="btn btn-ghost" type="button">＋ 新建课程</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="empty-state" class="card empty hidden">
+      <h2>开始你的期末复习</h2>
+      <p>新建一门课程，上传课件/教材/真题，让 AI 帮你提取知识点、出题和答疑。</p>
+      <button id="btn-empty-create" class="btn btn-primary" type="button">＋ 新建课程</button>
+    </section>
+
+    <div id="workspace" class="hidden">
+      <section id="course-header" class="course-header"></section>
+      <nav id="tabs" class="tabs" aria-label="功能切换"></nav>
+      <section id="tab-content"></section>
+    </div>
+  </main>
+
+  <dialog id="course-dialog" class="dialog">
+    <form id="course-form" method="dialog">
+      <h3 id="course-dialog-title">新建课程</h3>
+      <label class="field" id="field-name">
+        <span>课程名称</span>
+        <input id="input-course-name" class="input" type="text" required maxlength="80" placeholder="例如：高等数学" />
+      </label>
+      <label class="field">
+        <span>考试日期（可选）</span>
+        <input id="input-exam-date" class="input" type="date" />
+      </label>
+      <p id="course-form-error" class="form-error hidden"></p>
+      <div class="dialog-actions">
+        <button id="btn-dialog-cancel" class="btn btn-ghost" type="button">取消</button>
+        <button id="btn-dialog-submit" class="btn btn-primary" type="submit">创建</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
